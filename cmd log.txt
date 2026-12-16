@@ -1,0 +1,771 @@
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\SAMSUNG>d:
+
+D:\>cd "인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project"
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>dir
+ D 드라이브의 볼륨에는 이름이 없습니다.
+ 볼륨 일련 번호: 4675-8C3E
+
+ D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project 디렉터리
+
+2026-12-13  06:16    <DIR>          .
+2026-12-13  06:16    <DIR>          ..
+2026-12-13  06:16            12,717 extract_frames.py
+2026-11-23  17:42           274,501 Computer Vision - Term Project.pdf
+2026-12-13  06:16             4,992 test_pairs.py
+2026-12-15  23:56            40,916 panorama.py
+2026-12-15  04:19            61,193 experiments.py
+2026-12-16  00:09    <DIR>          data
+2026-12-16  00:11             5,201 main.py
+               6개 파일             399,520 바이트
+               3개 디렉터리  292,474,060,800 바이트 남음
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set1.MOV --set1 -o data/set1_frames
+usage: extract_frames.py [-h] [-o OUT] [--set {1,2}] [--every EVERY | --overlap OVERLAP] [--long-side LONG_SIDE]
+                         [--hfov HFOV] [--blur-keep BLUR_KEEP] [--analysis-width ANALYSIS_WIDTH] [--fmt {jpg,png}]
+                         [--ffmpeg]
+                         video
+extract_frames.py: error: unrecognized arguments: --set1
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set1.MOV --set 1 -o data/set1_frames
+Video: 3840x2160, 30.0 fps, 777 frames (25.9 s), Set 1
+Sweep: about 73 deg   Panning speed: median 2.9 deg/s, fastest 10% 3.8 deg/s
+Sharpness: median 2999, sharp frames 777/777
+Kept 4 frames (overlap 0.6) -> data/set1_frames/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set2.MOV --set 2 -o data/set2_frames
+Video: 3840x2160, 30.0 fps, 683 frames (22.8 s), Set 2
+Sharpness: median 3125, sharp frames 683/683
+Kept 2 frames (overlap 0.6) -> data/set2_frames/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set2.MOV --set 2 -o data/set2_frames
+Video: 3840x2160, 30.0 fps, 683 frames (22.8 s), Set 2
+Sharpness: median 3125, sharp frames 683/683
+Kept 2 frames (overlap 0.6) -> data/set2_frames/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py --help
+usage: extract_frames.py [-h] [-o OUT] [--set {1,2}] [--every EVERY | --overlap OVERLAP] [--long-side LONG_SIDE]
+                         [--hfov HFOV] [--blur-keep BLUR_KEEP] [--analysis-width ANALYSIS_WIDTH] [--fmt {jpg,png}]
+                         [--ffmpeg]
+                         video
+
+Extract frames from your video and check the capture.
+
+positional arguments:
+  video                 input video (mp4/mov)
+
+options:
+  -h, --help            show this help message and exit
+  -o, --out OUT         output folder (default: <video name>_frames)
+  --set {1,2}           1: rotation sweep (default); 2: walking sideways, where the rotation checks do not apply
+  --every EVERY         keep one frame every N frames (E7)
+  --overlap OVERLAP     target overlap between kept frames (default 0.6)
+  --long-side LONG_SIDE
+                        long side of the saved frames in pixels (default 1280)
+  --hfov HFOV           horizontal field of view in degrees, used to turn pixel shifts into angles (main lens: about
+                        70)
+  --blur-keep BLUR_KEEP
+                        a frame is marked blurry when its sharpness is below this fraction of the median (default 0.5)
+  --analysis-width ANALYSIS_WIDTH
+                        width used for the capture check (default 480)
+  --fmt {jpg,png}
+  --ffmpeg              convert the video to H.264 with ffmpeg before reading it
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set2.MOV --set 2 --overlap 0.8 -o data/set2_frames_80
+Video: 3840x2160, 30.0 fps, 683 frames (22.8 s), Set 2
+Sharpness: median 3125, sharp frames 683/683
+Kept 3 frames (overlap 0.8) -> data/set2_frames_80/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py -m pip install -r requirements.txt
+Requirement already satisfied: numpy in c:\users\samsung\appdata\local\programs\python\python313\lib\site-packages (from -r requirements.txt (line 1)) (2.4.6)
+Requirement already satisfied: opencv-python in c:\users\samsung\appdata\local\programs\python\python313\lib\site-packages (from -r requirements.txt (line 2)) (5.1.0.95)
+Collecting matplotlib (from -r requirements.txt (line 3))
+  Downloading matplotlib-3.11.2-cp313-cp313-win_amd64.whl.metadata (80 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->-r requirements.txt (line 3))
+  Downloading contourpy-1.4.0-cp313-cp313-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib->-r requirements.txt (line 3))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->-r requirements.txt (line 3))
+  Downloading fonttools-4.69.1-cp313-cp313-win_amd64.whl.metadata (150 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->-r requirements.txt (line 3))
+  Downloading kiwisolver-1.5.1-cp313-cp313-win_amd64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib->-r requirements.txt (line 3))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib->-r requirements.txt (line 3))
+  Downloading pillow-13.0.0-cp313-cp313-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib->-r requirements.txt (line 3))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: python-dateutil>=2.7 in c:\users\samsung\appdata\local\programs\python\python313\lib\site-packages (from matplotlib->-r requirements.txt (line 3)) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in c:\users\samsung\appdata\local\programs\python\python313\lib\site-packages (from python-dateutil>=2.7->matplotlib->-r requirements.txt (line 3)) (1.17.0)
+Downloading matplotlib-3.11.2-cp313-cp313-win_amd64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 9.9 MB/s eta 0:00:00
+Downloading contourpy-1.4.0-cp313-cp313-win_amd64.whl (234 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-win_amd64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 10.8 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp313-cp313-win_amd64.whl (70 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp313-cp313-win_amd64.whl (7.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.3/7.3 MB 11.3 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Installing collected packages: pyparsing, pillow, packaging, kiwisolver, fonttools, cycler, contourpy, matplotlib
+  WARNING: The scripts fonttools.exe, pyftmerge.exe, pyftsubset.exe and ttx.exe are installed in 'C:\Users\SAMSUNG\AppData\Local\Programs\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.11.2 packaging-26.4 pillow-13.0.0 pyparsing-3.3.3
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: C:\Users\SAMSUNG\AppData\Local\Programs\Python\Python313\python.exe -m pip install --upgrade pip
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --help
+usage: main.py [-h] (--panorama | --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9})
+
+Computer Vision Term Project
+
+options:
+  -h, --help            show this help message and exit
+  --panorama            Generate the Set 1 panorama
+  --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9}
+                        Run one comparison experiment
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set1.MOV --set 1 --every 5 -o data/every_5_frames
+Video: 3840x2160, 30.0 fps, 777 frames (25.9 s), Set 1
+Sweep: about 73 deg   Panning speed: median 2.9 deg/s, fastest 10% 3.8 deg/s
+Sharpness: median 2999, sharp frames 777/777
+Kept 156 frames (every 5) -> data/every_5_frames/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --panorama
+Traceback (most recent call last):
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 102, in main
+    images = E.load_frames(SET1_FRAMES)
+             ^^^^^^^^^^^^^
+AttributeError: module 'experiments' has no attribute 'load_frames'
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --panorama
+[ WARN:0@0.694] global loadsave.cpp:279 findDecoder imread_('D:\?명븯\2026\26-2\而댄벂??鍮꾩쟾 (?댄븘??\Term Project\data\set1_frames\frame_000.jpg'): can't open/read file: check file path/integrity
+Traceback (most recent call last):
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 102, in main
+    images = E.load_frames(SET1_FRAMES)
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py", line 84, in load_frames
+    read_image(folder / row["file"])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py", line 62, in read_image
+    raise OSError(f"Cannot read image: {path}")
+OSError: Cannot read image: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\set1_frames\frame_000.jpg
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py -c "import experiments as E; print(E.__file__); print(hasattr(E, 'load_frames'))"
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py
+True
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --panorama
+Traceback (most recent call last):
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 104, in main
+    panorama, details = P.stitch_panorama(
+                        ~~~~~~~~~~~~~~~~~^
+        images,
+        ^^^^^^^
+        reference="middle"
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\panorama.py", line 1965, in stitch_panorama
+    size, offset = compute_canvas_bounds(
+                   ~~~~~~~~~~~~~~~~~~~~~^
+        images,
+        ^^^^^^^
+        global_H
+        ^^^^^^^^
+    )
+    ^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\panorama.py", line 1319, in compute_canvas_bounds
+    raise ValueError(
+        "Image crosses the projective horizon"
+    )
+ValueError: Image crosses the projective horizon
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py diagnose.py > diagnosis.txt
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py extract_frames.py data/set1.MOV --set 1 --overlap 0.75 -o data/set1_frames_75
+Video: 3840x2160, 30.0 fps, 777 frames (25.9 s), Set 1
+Sweep: about 73 deg   Panning speed: median 2.9 deg/s, fastest 10% 3.8 deg/s
+Sharpness: median 2999, sharp frames 777/777
+Kept 5 frames (overlap 0.75) -> data/set1_frames_75/frame_000.jpg ...  long side 1280 px
+
+The capture is within Section 2.1.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --panorama
+Traceback (most recent call last):
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 111, in main
+    E.save_image(
+    ~~~~~~~~~~~~^
+        path,
+        ^^^^^
+        panorama
+        ^^^^^^^^
+    )
+    ^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py", line 124, in save_image
+    raise OSError(f"Cannot save image: {path}")
+OSError: Cannot save image: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\panorama_set1.png
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --panorama
+Reference frame: 2
+Canvas size: (5228, 1828)
+Panorama saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\panorama_set1.png
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --help
+usage: main.py [-h] (--panorama | --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9})
+
+Computer Vision Term Project
+
+options:
+  -h, --help            show this help message and exit
+  --panorama            Generate the Set 1 panorama
+  --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9}
+                        Run one comparison experiment
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --experiment E1a
+Running E1a...
+Execution finished: E1a
+Result rows: 14
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1a
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --help
+usage: main.py [-h] (--panorama | --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9})
+
+Computer Vision Term Project
+
+options:
+  -h, --help            show this help message and exit
+  --panorama            Generate the Set 1 panorama
+  --experiment {E1a,E1b-baseline,E1b,E2,E3,E4,E5,E6,E7,E8,E9}
+                        Run one comparison experiment
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --experiment E1a
+Running E1a...
+Traceback (most recent call last):
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 227, in <module>
+    main()
+    ~~~~^^
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\main.py", line 130, in main
+    rows = E.experiment_e1a(
+        SET1_FRAMES,
+        checkpoint_json=CHECKPOINTS,
+        output_dir=RESULTS
+    )
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py", line 521, in experiment_e1a
+    checkpoints = load_checkpoints(
+        checkpoint_json,
+        len(images) - 1
+    )
+  File "D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\experiments.py", line 231, in load_checkpoints
+    with open(path, encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\인하\\2026\\26-2\\컴퓨터 비전 (이필현)\\Term Project\\data\\check_points.json'
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py mark_points.py --help
+usage: mark_points.py [-h] {E3,E7}
+
+Manual correspondence annotation
+
+positional arguments:
+  {E3,E7}
+
+options:
+  -h, --help  show this help message and exit
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py mark_points.py --E3
+usage: mark_points.py [-h] {E3,E7}
+mark_points.py: error: the following arguments are required: experiment
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py mark_points.py E3
+Frame directory: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\set1_frames_75
+Number of images: 5
+Adjacent pairs: 4
+Select exactly five correspondences per pair.
+
+Marking frame pair 0-1
+Point 1, Frame 0: (956.64, 658.89)
+Point 1, Frame 1: (651.38, 641.30)
+Point 2, Frame 0: (1074.52, 463.59)
+Point 2, Frame 1: (765.74, 453.04)
+Point 3, Frame 0: (939.05, 410.81)
+Point 3, Frame 1: (647.86, 405.53)
+Point 4, Frame 0: (506.22, 324.60)
+Point 4, Frame 1: (199.20, 321.08)
+Point 5, Frame 0: (729.67, 609.63)
+Point 5, Frame 1: (442.00, 613.15)
+Pair 0-1: 5 correspondences confirmed
+
+Marking frame pair 1-2
+Point 1, Frame 1: (530.85, 593.79)
+Point 1, Frame 2: (192.16, 607.87)
+Point 2, Frame 1: (1241.67, 203.20)
+Point 2, Frame 2: (876.59, 201.44)
+Point 3, Frame 1: (604.75, 134.58)
+Point 3, Frame 2: (274.85, 108.19)
+Point 4, Frame 1: (1202.96, 389.70)
+Point 4, Frame 2: (827.32, 366.82)
+Point 5, Frame 1: (720.87, 576.20)
+Point 5, Frame 2: (403.29, 572.68)
+Pair 1-2: 5 correspondences confirmed
+
+Marking frame pair 2-3
+Point 1, Frame 2: (893.30, 694.08)
+Point 1, Frame 3: (584.52, 660.65)
+Point 2, Frame 2: (1007.66, 160.97)
+Point 2, Frame 3: (704.16, 148.65)
+Point 3, Frame 2: (363.49, 391.53)
+Point 3, Frame 3: (19.29, 380.54)
+Point 4, Frame 2: (546.30, 408.03)
+Point 4, Frame 3: (239.23, 392.91)
+Point 5, Frame 2: (889.95, 212.84)
+Point 5, Frame 3: (599.36, 193.59)
+Pair 2-3: 5 correspondences confirmed
+
+Marking frame pair 3-4
+Point 1, Frame 3: (1139.62, 118.74)
+Point 1, Frame 4: (776.30, 125.78)
+Point 2, Frame 3: (1143.14, 648.34)
+Point 2, Frame 4: (771.02, 607.87)
+Point 3, Frame 3: (564.28, 373.86)
+Point 3, Frame 4: (215.03, 370.34)
+Point 4, Frame 3: (551.97, 201.44)
+Point 4, Frame 4: (197.44, 180.32)
+Point 5, Frame 3: (821.16, 99.39)
+Point 5, Frame 4: (487.75, 90.59)
+Pair 3-4: 5 correspondences confirmed
+
+Saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\check_points.json
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --experiment E1a
+Running E1a...
+
+[E1a] Reference homography fitting errors
+Pair 0-1: Mean = 0.1960 px, Max = 0.2314 px
+Pair 1-2: Mean = 2.3648 px, Max = 4.4180 px
+Pair 2-3: Mean = 0.3311 px, Max = 0.5433 px
+Pair 3-4: Mean = 1.0294 px, Max = 1.8624 px
+Execution finished: E1a
+Result rows: 14
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1a
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>copy data\check_points.json data\check_points_old.json
+        1개 파일이 복사되었습니다.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>xcopy result\E1a results\E1a_old /E /I
+파일을 찾을 수 없습니다-E1a
+0개 파일이 복사되었습니다.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>xcopy results\E1a results\E1a_old /E /I
+results\E1a\adjacent_matches.csv
+results\E1a\results.csv
+results\E1a\figure.png
+results\E1a\reference_errors.csv
+results\E1a\samples_harris_correct.png
+results\E1a\samples_harris_incorrect.png
+results\E1a\samples_sift_correct.png
+results\E1a\samples_sift_incorrect.png
+results\E1a\sample_review.csv
+9개 파일이 복사되었습니다.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py mark_points.py E3
+Frame directory: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\set1_frames_75
+Number of images: 5
+Adjacent pairs: 4
+Select exactly five correspondences per pair.
+
+Marking frame pair 0-1
+Point 1, Frame 0: (899.58, 677.61)
+Point 1, Frame 1: (597.25, 664.93)
+Point 2, Frame 0: (769.71, 619.49)
+Point 2, Frame 1: (483.20, 617.97)
+Point 3, Frame 0: (973.26, 406.57)
+Point 3, Frame 1: (677.80, 400.87)
+Point 4, Frame 0: (510.90, 326.72)
+Point 4, Frame 1: (200.15, 321.59)
+Point 5, Frame 0: (722.45, 80.82)
+Point 5, Frame 1: (435.40, 73.35)
+Pair 0-1: 5 correspondences confirmed
+
+Marking frame pair 1-2
+Point 1, Frame 1: (533.66, 594.93)
+Point 1, Frame 2: (195.10, 609.05)
+Point 2, Frame 1: (678.18, 400.37)
+Point 2, Frame 2: (169.68, 587.05)
+Point 2, Frame 2: (363.00, 391.38)
+Point 3, Frame 1: (617.50, 568.25)
+Point 3, Frame 1: (857.22, 418.48)
+Point 3, Frame 2: (547.22, 403.27)
+Point 4, Frame 1: (1194.41, 224.56)
+Point 4, Frame 2: (838.80, 220.66)
+Point 5, Frame 1: (1242.58, 204.01)
+Point 5, Frame 2: (876.87, 202.22)
+Pair 1-2: 5 correspondences confirmed
+
+Marking frame pair 2-3
+Point 1, Frame 2: (892.22, 692.32)
+Point 1, Frame 3: (584.78, 660.65)
+Point 2, Frame 2: (876.88, 201.92)
+Point 2, Frame 3: (587.19, 183.86)
+Point 3, Frame 2: (363.31, 391.33)
+Point 3, Frame 3: (18.89, 379.78)
+Point 4, Frame 2: (419.93, 479.66)
+Point 4, Frame 3: (89.41, 477.35)
+Point 5, Frame 2: (1076.64, 161.05)
+Point 5, Frame 3: (763.95, 150.83)
+Pair 2-3: 5 correspondences confirmed
+
+Marking frame pair 3-4
+Point 1, Frame 3: (1062.21, 136.34)
+Point 1, Frame 4: (711.20, 139.86)
+Point 2, Frame 3: (587.16, 182.08)
+Point 2, Frame 4: (237.91, 162.73)
+Point 3, Frame 3: (1143.14, 648.34)
+Point 3, Frame 4: (771.02, 607.87)
+Point 4, Frame 3: (585.40, 662.41)
+Point 4, Frame 4: (215.03, 683.53)
+Point 5, Frame 3: (821.16, 99.39)
+Point 5, Frame 4: (487.75, 88.83)
+Pair 3-4: 5 correspondences confirmed
+
+Saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\check_points.json
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py main.py --experiment E1a
+Running E1a...
+
+[E1a] Reference homography fitting errors
+Pair 0-1: Mean = 3.4237 px, Max = 5.7410 px
+Pair 1-2: Mean = 0.6182 px, Max = 1.1741 px
+Pair 2-3: Mean = 0.6928 px, Max = 1.1506 px
+Pair 3-4: Mean = 1.1890 px, Max = 2.3793 px
+Execution finished: E1a
+Result rows: 14
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1a
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py review_matches.py
+Total samples: 200
+1: Correct / 0: Incorrect / 2: Uncertain
+Reviewed samples: 200/200
+Saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1a\manual_review.csv
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E1b-baseline
+Running E1b-baseline...
+Execution finished: E1b-baseline
+Result rows: 6
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1b
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>xcopy results\E1b results\E1b_baseline /E /I
+results\E1b\results.csv
+results\E1b\figure.png
+2개 파일이 복사되었습니다.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E1b
+Running E1b...
+Execution finished: E1b
+Result rows: 24
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E1b
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E2
+Running E2...
+Execution finished: E2
+Result rows: 16
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E2
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E2
+Running E2...
+Execution finished: E2
+Result rows: 16
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E2
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E3
+Running E3...
+Execution finished: E3
+Result rows: 16
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E3
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py plot_e3.py
+E3 figures regenerated successfully.
+Output directory: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E3
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E4
+Running E4...
+Execution finished: E4
+Result rows: 36
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E4
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E5
+Running E5...
+Execution finished: E5
+Result rows: 4
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E5
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E6
+Running E6...
+Execution finished: E6
+Result rows: 5
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E6
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py mark_points.py E7
+Frame directory: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\every_5_frames
+First original frame: 0
+Common final frame: 720
+Available frames: multiples of 5
+Select at least five correspondences per pair.
+
+Enter reference frame numbers separated by spaces.
+Reference frames: 0 240 480 720
+
+Marking frame pair 0-240
+Point 1, Frame 0: (903.69, 678.82)
+Point 1, Frame 240: (438.54, 669.20)
+Point 2, Frame 0: (733.25, 611.46)
+Point 2, Frame 240: (281.84, 621.09)
+Point 3, Frame 0: (976.54, 406.65)
+Point 3, Frame 240: (533.38, 394.28)
+Point 4, Frame 0: (763.49, 350.29)
+Point 4, Frame 240: (321.70, 342.05)
+Point 5, Frame 0: (1040.09, 501.80)
+Point 5, Frame 240: (586.62, 481.52)
+Point 6, Frame 0: (1188.93, 430.10)
+Point 6, Frame 240: (709.02, 409.82)
+Pair 0-240: 6 correspondences confirmed
+
+Marking frame pair 240-480
+Point 1, Frame 240: (495.79, 660.05)
+Point 1, Frame 480: (31.66, 684.32)
+Point 1, Frame 480: (31.66, 685.69)
+Point 2, Frame 240: (1018.06, 223.08)
+Point 2, Frame 480: (617.23, 204.59)
+Point 3, Frame 240: (1060.12, 203.22)
+Point 3, Frame 480: (651.60, 186.72)
+Point 4, Frame 240: (1155.93, 164.66)
+Point 4, Frame 480: (731.32, 153.73)
+Point 5, Frame 240: (502.80, 266.31)
+Point 5, Frame 480: (59.16, 234.83)
+Point 6, Frame 240: (533.18, 394.83)
+Point 6, Frame 480: (104.52, 380.54)
+Pair 240-480: 6 correspondences confirmed
+
+Marking frame pair 480-720
+Point 1, Frame 480: (654.02, 664.17)
+Point 1, Frame 720: (230.87, 680.01)
+Point 2, Frame 480: (1231.12, 664.17)
+Point 2, Frame 720: (783.34, 606.11)
+Point 3, Frame 480: (652.26, 187.36)
+Point 3, Frame 720: (251.98, 162.73)
+Point 4, Frame 480: (731.43, 153.93)
+Point 4, Frame 720: (339.95, 132.82)
+Point 5, Frame 480: (1141.38, 132.82)
+Point 5, Frame 720: (721.75, 138.10)
+Point 6, Frame 480: (1076.28, 155.69)
+Point 6, Frame 720: (667.21, 153.93)
+Pair 480-720: 6 correspondences confirmed
+
+Saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\e7_reference_points.json
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E7
+Running E7...
+E7: extracted features from frame 0
+E7: extracted features from frame 5
+E7: extracted features from frame 10
+E7: extracted features from frame 15
+E7: extracted features from frame 20
+E7: extracted features from frame 25
+E7: extracted features from frame 30
+E7: extracted features from frame 35
+E7: extracted features from frame 40
+E7: extracted features from frame 45
+E7: extracted features from frame 50
+E7: extracted features from frame 55
+E7: extracted features from frame 60
+E7: extracted features from frame 65
+E7: extracted features from frame 70
+E7: extracted features from frame 75
+E7: extracted features from frame 80
+E7: extracted features from frame 85
+E7: extracted features from frame 90
+E7: extracted features from frame 95
+E7: extracted features from frame 100
+E7: extracted features from frame 105
+E7: extracted features from frame 110
+E7: extracted features from frame 115
+E7: extracted features from frame 120
+E7: extracted features from frame 125
+E7: extracted features from frame 130
+E7: extracted features from frame 135
+E7: extracted features from frame 140
+E7: extracted features from frame 145
+E7: extracted features from frame 150
+E7: extracted features from frame 155
+E7: extracted features from frame 160
+E7: extracted features from frame 165
+E7: extracted features from frame 170
+E7: extracted features from frame 175
+E7: extracted features from frame 180
+E7: extracted features from frame 185
+E7: extracted features from frame 190
+E7: extracted features from frame 195
+E7: extracted features from frame 200
+E7: extracted features from frame 205
+E7: extracted features from frame 210
+E7: extracted features from frame 215
+E7: extracted features from frame 220
+E7: extracted features from frame 225
+E7: extracted features from frame 230
+E7: extracted features from frame 235
+E7: extracted features from frame 240
+E7: extracted features from frame 245
+E7: extracted features from frame 250
+E7: extracted features from frame 255
+E7: extracted features from frame 260
+E7: extracted features from frame 265
+E7: extracted features from frame 270
+E7: extracted features from frame 275
+E7: extracted features from frame 280
+E7: extracted features from frame 285
+E7: extracted features from frame 290
+E7: extracted features from frame 295
+E7: extracted features from frame 300
+E7: extracted features from frame 305
+E7: extracted features from frame 310
+E7: extracted features from frame 315
+E7: extracted features from frame 320
+E7: extracted features from frame 325
+E7: extracted features from frame 330
+E7: extracted features from frame 335
+E7: extracted features from frame 340
+E7: extracted features from frame 345
+E7: extracted features from frame 350
+E7: extracted features from frame 355
+E7: extracted features from frame 360
+E7: extracted features from frame 365
+E7: extracted features from frame 370
+E7: extracted features from frame 375
+E7: extracted features from frame 380
+E7: extracted features from frame 385
+E7: extracted features from frame 390
+E7: extracted features from frame 395
+E7: extracted features from frame 400
+E7: extracted features from frame 405
+E7: extracted features from frame 410
+E7: extracted features from frame 415
+E7: extracted features from frame 420
+E7: extracted features from frame 425
+E7: extracted features from frame 430
+E7: extracted features from frame 435
+E7: extracted features from frame 440
+E7: extracted features from frame 445
+E7: extracted features from frame 450
+E7: extracted features from frame 455
+E7: extracted features from frame 460
+E7: extracted features from frame 465
+E7: extracted features from frame 470
+E7: extracted features from frame 475
+E7: extracted features from frame 480
+E7: extracted features from frame 485
+E7: extracted features from frame 490
+E7: extracted features from frame 495
+E7: extracted features from frame 500
+E7: extracted features from frame 505
+E7: extracted features from frame 510
+E7: extracted features from frame 515
+E7: extracted features from frame 520
+E7: extracted features from frame 525
+E7: extracted features from frame 530
+E7: extracted features from frame 535
+E7: extracted features from frame 540
+E7: extracted features from frame 545
+E7: extracted features from frame 550
+E7: extracted features from frame 555
+E7: extracted features from frame 560
+E7: extracted features from frame 565
+E7: extracted features from frame 570
+E7: extracted features from frame 575
+E7: extracted features from frame 580
+E7: extracted features from frame 585
+E7: extracted features from frame 590
+E7: extracted features from frame 595
+E7: extracted features from frame 600
+E7: extracted features from frame 605
+E7: extracted features from frame 610
+E7: extracted features from frame 615
+E7: extracted features from frame 620
+E7: extracted features from frame 625
+E7: extracted features from frame 630
+E7: extracted features from frame 635
+E7: extracted features from frame 640
+E7: extracted features from frame 645
+E7: extracted features from frame 650
+E7: extracted features from frame 655
+E7: extracted features from frame 660
+E7: extracted features from frame 665
+E7: extracted features from frame 670
+E7: extracted features from frame 675
+E7: extracted features from frame 680
+E7: extracted features from frame 685
+E7: extracted features from frame 690
+E7: extracted features from frame 695
+E7: extracted features from frame 700
+E7: extracted features from frame 705
+E7: extracted features from frame 710
+E7: extracted features from frame 715
+E7: extracted features from frame 720
+Execution finished: E7
+Result rows: 4
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E7
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E8
+Running E8...
+Execution finished: E8
+Result rows: 4
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E8
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py plot_e8.py
+E8 figure regenerated.
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>main.py --experiment E9
+Running E9...
+Execution finished: E9
+Result rows: 2
+Output folder: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\E9
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>py final_panorama.py
+
+[set1] D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\set1_frames_75
+Matching statistics: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\final\set1_matches.csv
+Reference frame: 2
+Canvas size: 5406 x 1870
+Panorama saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\final\set1_panorama.png
+
+[set2] D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\data\set2_frames_80
+Matching statistics: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\final\set2_matches.csv
+Reference frame: 1
+Canvas size: 2070 x 1192
+Panorama saved: D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project\results\final\set2_panorama.png
+
+D:\인하\2026\26-2\컴퓨터 비전 (이필현)\Term Project>

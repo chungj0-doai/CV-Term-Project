@@ -1,0 +1,3 @@
+﻿pair,matches,inliers,inlier_ratio,mean_inlier_error_px,pair_success,pipeline_status,pipeline_error
+0-1,114,15,0.13157894736842105,0.6646754535350025,True,image_generated,
+1-2,92,21,0.22826086956521738,0.60670071083757,True,image_generated,

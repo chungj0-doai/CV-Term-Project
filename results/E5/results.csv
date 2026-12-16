@@ -1,0 +1,5 @@
+﻿pair,direction,interpolation,holes,valid_pixels,canvas_width,canvas_height
+0-1,forward,nearest,298548,852150,1821,951
+0-1,forward,bilinear,0,1153580,1821,951
+0-1,inverse,nearest,0,1148947,1821,951
+0-1,inverse,bilinear,0,1148947,1821,951

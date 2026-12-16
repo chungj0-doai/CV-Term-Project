@@ -1,0 +1,5 @@
+﻿interval,start_frame,end_frame,frames,pairs,failed_pairs,mean_inliers,evaluation_frame,endpoint_error_px,status
+5,0,720,145,144,0,576.9097222222222,240,393.5530983706307,measured
+15,0,720,49,48,0,521.3541666666666,240,360.18563080955664,measured
+30,0,720,25,24,0,441.125,240,321.06377853076657,measured
+60,0,720,13,12,0,331.75,240,307.78809507375695,measured

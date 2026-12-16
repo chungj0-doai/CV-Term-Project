@@ -1,0 +1,7 @@
+﻿pair,condition,interpolation,clipping,matches,correct_matches,precision,compare_to,delta_correct,delta_precision,ablation_delta_correct,ablation_delta_precision
+scale_1.5,baseline,False,False,347,304,0.8760806916426513,,,,,
+scale_2,baseline,False,False,258,217,0.8410852713178295,,,,,
+scale_3,baseline,False,False,107,88,0.822429906542056,,,,,
+rotation_15,baseline,False,False,216,175,0.8101851851851852,,,,,
+rotation_30,baseline,False,False,452,400,0.8849557522123894,,,,,
+rotation_90,baseline,False,False,469,458,0.976545842217484,,,,,

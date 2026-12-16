@@ -1,0 +1,6 @@
+﻿pair,band_width,overlap_pixels,covered_pixels,image
+0-1,0,647143,1423404,band_0.png
+0-1,10,647143,1423404,band_10.png
+0-1,50,647143,1423404,band_50.png
+0-1,200,647143,1423404,band_200.png
+0-1,full,647143,1423404,whole_overlap.png
